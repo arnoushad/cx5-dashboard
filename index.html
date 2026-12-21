@@ -16,7 +16,7 @@ button,select,input{font:inherit;color:inherit}button{min-height:44px;padding:8p
 button[aria-pressed=true]{background:var(--yel);color:#1b1718}button:hover{border-color:currentColor}button:disabled{opacity:.5;cursor:not-allowed}
 button.pri{background:var(--yel);color:#1b1718;border-color:var(--yel);font-weight:600}
 input,select{min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:16px;width:100%}
-:focus-visible{outline:3px solid var(--yel);outline-offset:2px}.mut{color:var(--mut)}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}.mut{color:var(--mut)}.row>button{flex:none}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 
@@ -44,21 +44,21 @@ nav{display:none}
 @media(max-width:760px),(max-height:460px){
 #lamps{gap:6px;margin-top:10px}#lamps span{display:none}#lamps li{min-height:40px}body:not([data-t=drive]):not(.drive) #lamps{display:none}
 body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;z-index:5;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-nav button{border:0;border-top:4px solid transparent;border-radius:0;min-height:60px;padding:4px 0;font-size:15px;color:var(--mut)}nav button[aria-current=true]{border-top-color:var(--mark);color:var(--ink);font-weight:600}
+nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:fixed;z-index:5;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+nav button{border:0;border-top:4px solid transparent;border-radius:0;min-height:60px;padding:4px 0;font-size:14px;color:var(--mut)}nav button[aria-current=true]{border-top-color:var(--mark);color:var(--ink);font-weight:600}
 .clu{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:16px}.top h1{font-size:22px}.top{gap:8px}#say{font-size:14px;margin-top:8px;padding:6px 10px;min-height:0}#cSer:disabled,body:not([data-t=setup]) #cSer,.lg{display:none}
 body[data-t=drive]{background:var(--red)}section.w{padding-top:22px}section.w:not(.on){display:none}body:not([data-t=drive]) .dials,body:not([data-t=drive]) #drive{display:none}body:not([data-t=drive]):not(.drive) .clu{padding-bottom:10px}
 .w{padding-left:calc(16px + env(safe-area-inset-left));padding-right:calc(16px + env(safe-area-inset-right))}}
 @media(max-width:760px) and (orientation:portrait){.dials{gap:4px 14px}.dials .sp{max-height:35vh}.bars{gap:8px}.bars div>span{font-size:14px}}
 @media(max-width:480px){.con button,#drive{padding:8px 12px}}
-body.drive{padding-bottom:0}body.drive .dials{display:grid!important}
+body.drive{padding-bottom:0}body.drive.mir .clu{transform:scaleX(-1)}body.drive .dials{display:grid!important}
 body.drive>:not(.clu):not(dialog):not(#toast){display:none}body.drive .clu{min-height:100vh;display:grid;align-content:center}body.drive .con{display:none}
 @media(max-height:460px){body.drive .clu{padding:6px 0}body.drive .top h1{display:none}body.drive .top{float:right}body.drive #say{margin:0 170px 0 0;font-size:14px}body.drive .dials{margin-top:12px;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr)}body.drive .dials .sp{grid-column:auto;order:0}body.drive .bars{gap:9px}body.drive .bars b{font-size:20px}body.drive #al div{padding:5px 12px;margin-top:8px}body.drive #al b{font-size:18px}body.drive #lamps{margin-top:4px}body.drive #lamps li{min-height:34px}}
 </style>
 <div class="clu"><div class="w">
  <div class="top"><h1>Mazda CX-5</h1>
   <div class="row con"><button id="cBle" class="pri">Connect<span class="lg"> Bluetooth LE</span></button><button id="cSer">Connect paired Bluetooth</button><button id="cDemo">Demo drive</button><button id="cOff" hidden>Disconnect</button></div>
-  <button id="drive">Drive view</button></div>
+  <button id="mir" hidden>Mirror</button><button id="drive">Drive view</button></div>
  <p id="say" role="status"></p>
  <div id="al" role="alert"></div>
  <div class="dials">
@@ -98,6 +98,11 @@ body.drive>:not(.clu):not(dialog):not(#toast){display:none}body.drive .clu{min-h
 <style>.tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px}.tr h3{margin:0;font-size:17px;font-weight:600;display:flex;justify-content:space-between}.tr svg{display:block;width:100%;height:150px;touch-action:pan-y}.tr text{fill:var(--mut);font-size:13px;font-family:inherit}@media(max-width:760px){.tr{grid-template-columns:minmax(0,1fr)}}</style>
 <section class="w" data-s="trip"><div class="head"><h2>Last five minutes</h2></div><div class="tr" id="tr"></div></section>
 
+<style>.stack .mut{font-weight:400}.del{min-height:36px;padding:4px 10px;font-size:14px}#months{display:grid;gap:8px}#months div{display:grid;grid-template-columns:6.5em minmax(0,1fr) auto;gap:12px;align-items:center}#months i{display:block;height:14px;border-radius:0 4px 4px 0;background:var(--mark)}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;grid-template-columns:1fr 1fr;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0;text-align:left}.stack td::before{content:attr(data-l) " ";color:var(--mut);font-weight:400}}</style>
+<section class="w" data-s="trip"><div class="head"><h2>Saved trips</h2><button id="tCsv">Save trips as CSV</button></div><p class="mut" id="tSum" style="margin-bottom:8px"></p>
+<table class="stack"><thead><tr><th>Started</th><th class="n">Distance</th><th class="n">Time</th><th class="n">Fuel</th><th class="n">Cost</th><th>Style</th><th></th></tr></thead><tbody id="tRows"></tbody></table></section>
+
 <style>table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:400;color:var(--mut)}.n{text-align:right;white-space:nowrap}td.v{font-size:19px;font-weight:600}.good{color:var(--ok)}.warn{color:var(--bad);font-weight:600}@media(max-width:600px){.wide{display:none}table{font-size:14px}}</style>
 <section class="w" data-s="car"><div class="head"><h2>All sensors</h2><p class="mut" id="cnt"></p></div>
 <table><thead><tr><th>Sensor</th><th class="n">Now</th><th class="n wide">Lowest</th><th class="n wide">Highest</th><th>Check</th></tr></thead><tbody id="sens"></tbody></table>
@@ -110,7 +115,17 @@ body.drive>:not(.clu):not(dialog):not(#toast){display:none}body.drive .clu{min-h
 <div id="try" class="row" style="margin-bottom:12px"><span class="mut">Demo, try a warning:</span><button data-w="hot">Overheating</button><button data-w="bat">Low battery</button><button data-w="fuel">Low fuel</button><button data-w="fast">Over speed</button></div><ul id="notes"></ul></section>
 
 <section class="w" data-s="faults"><div class="head"><h2>Check engine light and fault codes</h2><div class="row"><button id="scan">Read codes</button><button id="copy" disabled>Copy report</button><button id="clr" disabled>Clear codes</button></div></div>
-<div class="two"><div id="codes"><p class="mut">No scan yet. Connect, then press Read codes.</p></div><div><h3>Emissions self-tests</h3><ul class="mon" id="mon"><li class="mut">Shown after a scan</li></ul></div></div></section>
+<div class="two"><div id="codes"><p class="mut">No scan yet. Connect, then press Read codes.</p></div><div><h3>Emissions self-tests</h3><ul class="mon" id="mon"><li class="mut">Shown after a scan</li></ul></div></div><h3 style="margin-top:24px">Past scans of your car</h3><ul class="mon" id="scans"></ul></section>
+
+<style>.f{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:end}.f label{display:grid;gap:4px}@media(max-width:760px){.f{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.it{border-bottom:1px solid var(--line);padding:14px 0}.it .top2{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}.it b{font-size:19px;font-weight:600}.it .st{margin-right:auto}.it>i{display:block;height:8px;border-radius:4px;background:var(--line);margin:10px 0 4px;overflow:hidden}.it>i u{display:block;height:100%;background:var(--ok)}.it.soon u{background:#e0a800}.it.over u{background:#d3263a}.it.over .st{color:var(--bad);font-weight:600}.it.soon .st{font-weight:600}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--mut)}summary::before{content:"+";margin-right:8px;font-size:20px}details[open] summary::before{content:"–"}</style>
+<section class="w" data-s="service"><div class="head"><h2>Service reminders</h2><label class="row" style="flex-wrap:nowrap">Odometer, km<input id="odo" type="number" inputmode="numeric" min="0" max="999999" style="width:8.5em"></label></div>
+<p class="mut">Intervals are starting values from Mazda manuals for other countries. Change them to match your own service book.</p><div id="svc"></div><button id="svcAdd" style="margin-top:12px">Add a service item</button></section>
+<section class="w" data-s="service"><div class="head"><h2>Papers and renewals</h2></div><p class="mut">Enter expiry dates only. They stay on this phone.</p><div id="docs"></div></section>
+<section class="w" data-s="service"><div class="head"><h2>Fuel log</h2></div>
+<form id="fillF" class="f"><label>Date<input id="fD" type="date" required></label><label>Odometer, km<input id="fO" type="number" inputmode="numeric" min="1" max="999999" required></label><label>Litres<input id="fL" type="number" inputmode="decimal" step="0.01" min="0.5" max="100" required></label><label>Paid, SAR<input id="fP" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Worked out"></label><label>Filled to the top?<select id="fF"><option value="1">Yes, full tank</option><option value="0">No, part only</option></select></label><button class="pri">Add fill-up</button></form>
+<p id="fMsg" class="row" style="margin-top:12px" role="status"></p><table class="stack" style="margin-top:8px"><thead><tr><th>Date</th><th class="n">Odometer</th><th class="n">Litres</th><th class="n">Paid</th><th class="n">Real use</th><th></th></tr></thead><tbody id="fRows"></tbody></table>
+<h3 style="margin-top:24px">Paid for fuel, by month</h3><div id="months"></div></section>
 
 <style>.set{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}@media(max-width:760px){.set{grid-template-columns:repeat(2,minmax(0,1fr))}}.set label{display:grid;gap:4px;align-content:end}#log{background:var(--soft);padding:12px;border-radius:6px;height:210px;overflow:auto;margin:0;font:13px/1.45 Consolas,ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}ol{margin:0;padding-left:20px}ol li+li{margin-top:6px}</style>
 <section class="w" data-s="setup"><div class="head"><h2>Limits and fuel price</h2></div><div class="set">
@@ -121,13 +136,19 @@ body.drive>:not(.clu):not(dialog):not(#toast){display:none}body.drive .clu{min-h
 <label>Low fuel alert, %<input id="sFuel" type="number" inputmode="numeric" min="0" max="50"></label>
 <label>Fuel price, SAR per litre<input id="sPrice" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Enter price"></label>
 <label>Speed correction, %<input id="sCorr" type="number" inputmode="decimal" step="0.5" min="-15" max="15"></label>
+<label>Fuel tank size, litres<input id="sTank" type="number" inputmode="numeric" min="30" max="90"></label>
+<label>Fuel use correction, %<input id="sFuelC" type="number" inputmode="decimal" step="0.5" min="-40" max="40"></label>
 <label>Serial baud rate<select id="sBaud"><option>38400</option><option>9600</option><option>115200</option></select></label></div></section>
+
+<section class="w" data-s="setup"><div class="head"><h2>Backup</h2></div><p class="mut" style="margin-bottom:10px">Trips, fuel log and reminders are kept only on this phone. Use a backup to move them to your other phone.</p>
+<div class="row"><button id="bCopy">Copy backup</button><button id="bSave">Save backup file</button><label class="row" style="border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 14px;cursor:pointer">Restore from file<input id="bFile" type="file" accept=".json,application/json" style="width:0;padding:0;border:0;min-height:0;opacity:0"></label></div>
+<form id="bF" class="row" style="margin-top:10px;flex-wrap:nowrap"><input id="bText" style="flex:1" aria-label="Backup text" placeholder="Or paste backup text here" autocomplete="off"><button>Restore</button></form><p id="bMsg" role="status" style="margin-top:8px"></p></section>
 
 <section class="w" data-s="setup" style="padding-bottom:48px"><div class="two"><div><h2 style="margin-bottom:12px">Adapter console</h2><pre id="log" tabindex="0" aria-label="Adapter traffic"></pre>
 <form id="cmdF" class="row" style="margin-top:8px;flex-wrap:nowrap"><input id="cmd" aria-label="Command" placeholder="ATI, ATRV, 010C, 0902" autocomplete="off"><button>Send</button></form><p class="mut" style="margin-top:6px">Read-only commands only.</p></div>
-<div><h2 style="margin-bottom:12px">Connecting</h2><ol><li>Park. Plug the OBD-II adapter into the port under the dash on the driver's side and switch the ignition on.</li><li>Close any other OBD app. The adapter accepts one connection at a time.</li><li>Bluetooth LE adapter: press Connect and pick it. Do not pair it first.</li><li>Older classic adapter, on a computer: pair it in Bluetooth settings (PIN is usually 1234 or 0000), then press Connect paired Bluetooth.</li><li>Android phone: use Chrome. iPhone: use the Bluefy browser. Both need a Bluetooth LE adapter and the dashboard opened from an https address.</li><li>Unplug the adapter if the car will stand for days. It draws a little power from the battery.</li></ol></div></div></section>
+<div><h2 style="margin-bottom:12px">Connecting</h2><ol><li>Park. Plug the OBD-II adapter into the port under the dash on the driver's side and switch the ignition on.</li><li>Close any other OBD app. The adapter accepts one connection at a time.</li><li>Bluetooth LE adapter: press Connect and pick it. Do not pair it first.</li><li>Older classic adapter, on a computer: pair it in Bluetooth settings (PIN is usually 1234 or 0000), then press Connect paired Bluetooth.</li><li>Android phone: use Chrome. iPhone: use the Bluefy browser. Both need a Bluetooth LE adapter and the dashboard opened from an https address.</li><li>Unplug the adapter if the car will stand for days. It draws a little power from the battery.</li></ol></div></div><p class="mut" style="margin-top:28px">Version 4, 21 December 2026. <span id="off"></span></p></section>
 
-<nav aria-label="Views"><button data-g="drive">Drive</button><button data-g="car">Car</button><button data-g="trip">Trip</button><button data-g="faults">Alerts</button><button data-g="setup">Setup</button></nav>
+<nav aria-label="Views"><button data-g="drive">Drive</button><button data-g="car">Car</button><button data-g="trip">Trip</button><button data-g="faults">Alerts</button><button data-g="service">Service</button><button data-g="setup">Setup</button></nav>
 <div id="toast" aria-live="polite"></div>
 <dialog id="dlg" style="max-width:460px;border:0;border-radius:10px;padding:24px;background:var(--bg);color:var(--ink)"><h2>Clear stored codes?</h2><p style="margin:12px 0">This switches the check engine light off and erases the freeze frame and self-test results. It does not repair the fault, and it cannot be undone. Copy the report first if a workshop will look at the car.</p><div class="row"><button id="dNo" autofocus>Keep codes</button><button id="dYes" class="pri">Clear codes</button></div></dialog>
 
@@ -137,7 +158,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 const f=(v,d=0)=>v==null||!isFinite(v)?'–':v.toFixed(d);
 
 /* ---------- settings ---------- */
-const SET={sSpeed:120,sCool:110,sVolt:11.8,sRed:6500,sFuel:12,sPrice:2.33,sCorr:0,sBaud:38400,sSound:1};
+const SET={sSpeed:120,sCool:110,sVolt:11.8,sRed:6500,sFuel:12,sPrice:2.33,sCorr:0,sBaud:38400,sSound:1,sTank:56,sFuelC:0};
 try{Object.assign(SET,JSON.parse(localStorage.cx5set||'{}'))}catch{}
 for(const k in SET){$(k).value=SET[k];$(k).addEventListener('change',()=>{const v=$(k).value;SET[k]=v===''?'':+v;try{localStorage.cx5set=JSON.stringify(SET)}catch{}dials();paint()})}
 
@@ -163,8 +184,8 @@ const FAST=['0C','0D','10','5E','04','11'];
 let V={},sup=new Set,link=null,demo=false,hist=[],trip,log=[],rec=null,scanRes=null,lines=[];
 const get=p=>{const x=V[p];return x&&Date.now()-x.t<(FAST.includes(p)?4000:45000)?x.v:null};
 const put=(p,v)=>{const o=V[p];V[p]={v,t:Date.now(),lo:o?Math.min(o.lo,v):v,hi:o?Math.max(o.hi,v):v}};
-const newTrip=()=>trip={km:0,sec:0,L:0,last:Date.now()};newTrip();
-const lph=()=>{const r=get('0C');if(r!=null&&r<300)return 0;const e=get('5E');if(e!=null)return e;const m=get('10');return m==null?null:m*3600/(14.7*Math.max(.7,get('44')||1)*745)};
+const newTrip=()=>trip={km:0,sec:0,L:0,idle:0,brk:0,acc:0,max:0,id:Date.now(),last:Date.now()};newTrip();
+const lph=()=>{const k=1+(+SET.sFuelC||0)/100,r=get('0C');if(r!=null&&r<300)return 0;const e=get('5E');if(e!=null)return e*k;const m=get('10');return m==null?null:k*m*3600/(14.7*Math.max(.7,get('44')||1)*745)};
 
 /* ---------- ELM327 reply parsing ---------- */
 // Returns an array of byte arrays, one per ECU message. Joins ISO-TP lines such as "014 / 0:4902.. / 1:..".
@@ -251,24 +272,24 @@ const EMB=window.top!==window;
 /* ---------- connection ---------- */
 const tell=(s,d)=>{$('say').textContent=s;$('say').className=d?'demo':''};
 const say2=(c,t)=>{lines.push(c+'  →  '+t.trim().replace(/[\r\n]+/g,' | '));if(lines.length>150)lines.shift()};
-function off(msg){lost=false;const l=link;link=null;if(l)l.close();demo=false;V={};$('cOff').hidden=true;$('cDemo').hidden=false;$('clr').disabled=true;if(msg)tell(msg);paint()}
+function off(msg){keepTrip();lost=false;const l=link;link=null;if(l)l.close();demo=false;V={};$('cOff').hidden=true;$('cDemo').hidden=$('cBle').hidden=$('cSer').hidden=false;$('clr').disabled=true;if(msg)tell(msg);paint()}
 let tok=0;
 async function start(mk,name,isDemo,again){
- const my=++tok;if(link)link.close();link=null;V={};if(!again){hist=[];newTrip();scanRes=null;rec=null;log=[];recUi();showScan();resetWarn()}demo=!!isDemo;if(!again)lost=false;
+ const my=++tok;keepTrip();if(link)link.close();link=null;V={};if(!again){hist=[];newTrip();scanRes=null;rec=null;log=[];recUi();showScan();resetWarn()}demo=!!isDemo;if(!again)lost=false;
  if(!isDemo)tell('Connecting to '+name+'…');
  const onLost=()=>{if(my===tok){lost=true;note('Adapter connection lost. Trying to reconnect.',1);again2()}};
  const again2=async()=>{if(link)link.close();link=null;V={};paint();for(let i=1;i<=6&&my===tok;i++){tell('Connection to '+name+' lost. Reconnecting, try '+i+' of 6…');await sleep(1500*i);if(my!==tok)return;if(await start(mk,name,false,true))return;if(my+1!==tok&&my!==tok)return;tok=my}if(my===tok)off('Could not reconnect to '+name+'. Check the adapter, then connect again.')};
- let e;try{e=new Elm(await mk(onLost));if(my!==tok){e.close();return}link=e;$('cOff').hidden=!!isDemo;$('cDemo').hidden=!!isDemo;if(!isDemo)tell('Adapter connected. Starting communication with the car…');
+ let e;try{e=new Elm(await mk(onLost));if(my!==tok){e.close();return}link=e;$('cOff').hidden=!!isDemo;$('cDemo').hidden=true;$('cBle').hidden=$('cSer').hidden=!isDemo;if(!isDemo)tell('Adapter connected. Starting communication with the car…');
   await e.init();if(my!==tok){e.close();return}
   e.ready=isDemo?'Demo drive: simulated numbers, not your car. Connect an adapter to see real data.':'Live from '+name+'. '+[...sup].filter(p=>P[p]).length+' sensors available.';tell(e.ready,isDemo);if(isDemo)e.told=false;
-  lost=false;note(isDemo?'Demo drive started':again?'Reconnected to '+name:'Connected to '+name,isDemo?'i':0);document.querySelector('.dials').classList.remove('sweep');void document.body.offsetWidth;document.querySelector('.dials').classList.add('sweep');setTimeout(()=>document.querySelector('.dials').classList.remove('sweep'),1600);e.poll();scan();return true}
+  lost=false;note(isDemo?'Demo drive started':again?'Reconnected to '+name:'Connected to '+name,isDemo?'i':0);if(!again)dueNotes();document.querySelector('.dials').classList.remove('sweep');void document.body.offsetWidth;document.querySelector('.dials').classList.add('sweep');setTimeout(()=>document.querySelector('.dials').classList.remove('sweep'),1600);e.poll();scan();return true}
  catch(x){if(e)e.close();if(my===tok&&!again)off(x.name==='NetworkError'?'Could not open the connection. Close other OBD apps, move closer and try again.':x.message||String(x));return false}}
 const cancel=x=>{if(x.name!=='NotFoundError')tell(x.name==='SecurityError'?'This page is not allowed to use Bluetooth here. Open the saved file directly in Chrome or Edge.':x.message)};
 $('cBle').onclick=async()=>{if(EMB)return tell('This link is a preview, so it cannot use Bluetooth. Open the dashboard from its own web address in Chrome on Android.',demo);if(!navigator.bluetooth)return tell('This browser cannot use Bluetooth. Use Chrome on Android or a computer, or the Bluefy browser on iPhone.',demo);if(!isSecureContext)return tell('Bluetooth needs an https address. Open the dashboard from one.',demo);try{const d=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:U});start(l=>bleTr(d,l),d.name||'OBD adapter')}catch(x){cancel(x)}};
 $('cSer').onclick=async()=>{try{const p=await navigator.serial.requestPort();start(l=>serTr(p,l),'paired adapter')}catch(x){cancel(x)}};
 $('cDemo').onclick=()=>start(async()=>demoTr(),'demo',true);
 $('cOff').onclick=()=>{tok++;off('Disconnected.')};
-if(EMB)$('rec').hidden=$('csv').hidden=true;
+if(EMB)$('rec').hidden=$('csv').hidden=$('tCsv').hidden=$('bSave').hidden=true;
 if(EMB||!navigator.serial){$('cSer').disabled=true;$('cSer').title='Needs Chrome or Edge on a computer.'}
 
 /* ---------- fault codes ---------- */
@@ -281,7 +302,7 @@ async function scan(){const e=link;if(!e)return tell('Connect first, then read c
   r.stored=codesOf(t3||'',0x43);r.pend=codesOf(await ask('07')||'',0x47);r.perm=codesOf(await ask('0A')||'',0x4A);
   const vin=parse(await ask('0902')||'').find(b=>b[0]===0x49&&b[1]===2);r.vin=vin?String.fromCharCode(...vin.slice(3).filter(x=>x>31&&x<127)):'';
   r.ff=[];if(r.stored.length){for(const p of['05','0C','0D','04','06','07']){const m=parse(await ask('02'+p+'00')||'').find(b=>b[0]===0x42&&b[1]===parseInt(p,16));if(m&&m.length>3)r.ff.push([P[p][0],f(P[p][3](...m.slice(3),0,0,0),P[p][2])+' '+P[p][1]])}}
-  if(e===link){scanRes=r;showScan()}}finally{$('scan').disabled=false}}
+  if(e===link){scanRes=r;showScan();keepScan(r)}}finally{$('scan').disabled=false}}
 const MON=r=>{const[a,b,c,d]=r.st||[];if(b==null)return[];const L=[['Misfire',b&1,b&16],['Fuel system',b&2,b&32],['Components',b&4,b&64]];if(!(b&8))['Catalyst','Heated catalyst','EVAP system','Secondary air',null,'Oxygen sensors','Oxygen sensor heaters','EGR or variable valve timing'].forEach((n,i)=>n&&L.push([n,c>>i&1,d>>i&1]));return L.filter(x=>x[1]).map(x=>[x[0],!x[2]])};
 function showScan(){const r=scanRes;$('copy').disabled=!r;$('clr').disabled=!(r&&link&&(r.stored.length||r.pend.length));
  if(!r){$('codes').innerHTML='<p class="mut">No scan yet. Connect, then press Read codes.</p>';$('mon').innerHTML='<li class="mut">Shown after a scan</li>';return}
@@ -296,6 +317,79 @@ $('copy').onclick=async()=>{const r=scanRes,T=['Mazda CX-5 fault report'+(r.demo
 $('clr').onclick=()=>{if(!demo&&(get('0C')==null||get('0C')>0||get('0D')!==0))return tell('To clear codes, park with the engine off and the ignition on.');$('dlg').showModal()};
 $('dNo').onclick=()=>$('dlg').close();
 $('dYes').onclick=async()=>{$('dlg').close();const e=link;if(!e)return;if(!demo&&(get('0C')==null||get('0C')>0||get('0D')!==0))return tell('Codes not cleared. Park with the engine off and the ignition on.');let ok=false;try{ok=parse(await e.cmd('04',8000)).some(b=>b[0]===0x44)}catch{}await sleep(500);await scan();tell(ok?'Codes cleared. If the light returns, the fault is still there.':'The car refused to clear the codes.',demo)};
+
+/* ---------- saved data: trips, service, papers, fuel, scans (this browser only) ---------- */
+const DAY=864e5,num=(v,a,b)=>{v=+v;return isFinite(v)?Math.min(b,Math.max(a,v)):0},iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),today=()=>iso(new Date),
+ dOf=t=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(t||'');return m?new Date(+m[1],m[2]-1,+m[3]):null},dTxt=t=>{const d=dOf(t);return d?d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'–'},str=(v,n=60)=>String(v??'').slice(0,n),dOk=t=>dOf(t)?t:'';
+const SVC0=[['Engine oil and filter',10000,6],['Tyre rotation',10000,6],['Air filter',40000,24],['Cabin air filter',40000,24],['Brake fluid',40000,24],['Spark plugs',120000,0],['Engine coolant',200000,120],['Battery check',0,12]],DOC0=['Vehicle registration (Istimara)','Insurance','Periodic inspection (Fahas)','Driving licence'];
+// Everything loaded or restored goes through clean(), so a damaged backup cannot break the page.
+const clean=x=>{x=x&&typeof x==='object'?x:{};const L=k=>Array.isArray(x[k])?x[k].filter(o=>o&&typeof o==='object'):null;return{v:1,odo:num(x.odo,0,999999),acc:{km:num(x.acc?.km,0,1e6),L:num(x.acc?.L,0,1e5)},
+ svc:(L('svc')||SVC0.map(a=>({n:a[0],km:a[1],mo:a[2]}))).slice(0,40).map(o=>({n:str(o.n),km:num(o.km,0,5e5),mo:num(o.mo,0,240),lk:num(o.lk,0,999999),ld:dOk(o.ld)})),
+ docs:(L('docs')||DOC0.map(n=>({n}))).slice(0,20).map(o=>({n:str(o.n),d:dOk(o.d)})),
+ fills:(L('fills')||[]).slice(0,1000).map(o=>({d:dOk(o.d)||today(),o:num(o.o,0,999999),l:num(o.l,0,200),p:num(o.p,0,5000),f:o.f?1:0})).sort((a,b)=>a.o-b.o),
+ trips:(L('trips')||[]).slice(0,300).map(o=>({id:num(o.id,0,9e12),km:num(o.km,0,5000),sec:num(o.sec,0,1e6),L:num(o.L,0,1000),c:num(o.c,0,5000),idle:num(o.idle,0,1e6),brk:num(o.brk,0,1e4),acc:num(o.acc,0,1e4),max:num(o.max,0,300)})),
+ scans:(L('scans')||[]).slice(0,40).map(o=>({t:num(o.t,0,9e12),c:(Array.isArray(o.c)?o.c:[]).slice(0,30).map(c=>str(c,6)).filter(c=>/^[PCBU][0-9A-F]{4}$/.test(c))}))}};
+let DB;try{DB=clean(JSON.parse(localStorage.cx5data||'{}'))}catch{DB=clean({})}
+let saveBad=false;const save=()=>{try{localStorage.cx5data=JSON.stringify(DB)}catch{if(!saveBad){saveBad=true;note('This browser is not saving data. Use Copy backup in Setup.',1)}}};
+const style=T=>{if(T.km<1)return'–';const e=(T.brk+T.acc)/T.km*10;return e<1?'Smooth':e<3?'Fair':'Harsh'};
+const avgUse=()=>{let k=0,l=0;for(const t of DB.trips){if(k>500)break;if(t.L){k+=t.km;l+=t.L}}if(!demo&&k>=20)return l/k*100;return trip.hasF&&trip.km>=(demo?.3:5)?trip.L/trip.km*100:null};
+const rangeKm=()=>{const p=get('2F'),a=avgUse();return p==null||!a||!SET.sTank?null:Math.round(SET.sTank*p/a/10)*10};
+const dur=s=>s>=3600?Math.floor(s/3600)+' h '+Math.floor(s%3600/60)+' min':Math.floor(s/60)+' min';
+let kept=0;
+function keepTrip(){if(demo||!link)return;const a6=get('A6');if(a6)DB.odo=a6;const T=trip;if(T.km>=.2){const o={id:T.id,km:T.km,sec:T.sec,L:T.L,c:T.L*(+SET.sPrice||0),idle:T.idle,brk:T.brk,acc:T.acc,max:T.max},i=DB.trips.findIndex(t=>t.id===T.id);if(i<0)DB.trips.unshift(o);else DB.trips[i]=o;DB.trips.length=Math.min(DB.trips.length,300);drawTrips()}
+ if(document.activeElement!==$('odo')&&DB.odo)$('odo').value=Math.round(DB.odo);save();svcHeads()}
+const twice=(b,go)=>{if(b.dataset.s){go();return}b.dataset.s=1;const t=b.textContent;b.textContent='Tap again';setTimeout(()=>{delete b.dataset.s;b.textContent=t},2500)};
+function drawTrips(){const D=DB.trips,m=new Date,cur=D.filter(t=>{const d=new Date(t.id);return d.getMonth()===m.getMonth()&&d.getFullYear()===m.getFullYear()}),S=(k)=>cur.reduce((a,t)=>a+t[k],0);
+ $('tSum').textContent=D.length?`This month: ${cur.length} trips, ${f(S('km'))} km, ${f(S('L'),1)} L, SAR ${f(S('c'),2)}.`:'Real trips are saved here by themselves. Demo drives are not saved.';$('tCsv').disabled=!D.length;
+ if($('tRows').querySelector('[data-s]'))return;
+ $('tRows').innerHTML=D.slice(0,60).map(t=>`<tr><td>${new Date(t.id).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</td><td class="n" data-l="Distance">${f(t.km,1)} km</td><td class="n" data-l="Time">${dur(t.sec)}</td><td class="n" data-l="Fuel">${t.L?f(t.L,1)+' L, '+f(t.L/t.km*100,1)+' L/100':'–'}</td><td class="n" data-l="Cost">${t.c?'SAR '+f(t.c,2):'–'}</td><td data-l="Style">${style(t)}</td><td><button class="del" data-id="${t.id}">Delete</button></td></tr>`).join('')}
+$('tRows').onclick=e=>{const b=e.target.closest('button');if(b)twice(b,()=>{DB.trips=DB.trips.filter(t=>t.id!==+b.dataset.id);save();b.removeAttribute('data-s');drawTrips()})};
+const dl=(name,text,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$('tCsv').onclick=()=>dl('CX5_trips_'+today()+'.csv','\ufeff'+[['Started','Distance km','Minutes','Fuel L','Cost SAR','Idle minutes','Hard braking','Hard acceleration','Top speed km/h'],...DB.trips.map(t=>[iso(new Date(t.id))+' '+new Date(t.id).toTimeString().slice(0,5),t.km.toFixed(2),(t.sec/60).toFixed(1),t.L.toFixed(2),t.c.toFixed(2),(t.idle/60).toFixed(1),t.brk,t.acc,Math.round(t.max)])].map(r=>r.join(',')).join('\r\n'),'text/csv');
+/* service */
+const addMo=(d,m)=>{const x=new Date(d);const day=x.getDate();x.setDate(1);x.setMonth(x.getMonth()+m);x.setDate(Math.min(day,new Date(x.getFullYear(),x.getMonth()+1,0).getDate()));return x};
+const daysTo=d=>Math.round((d-dOf(today()))/DAY),inDays=n=>n<0?-n+(n===-1?' day ago':' days ago'):n===0?'today':n<60?'in '+n+(n===1?' day':' days'):'in about '+Math.round(n/30.4)+' months';
+function due(o){const P=[],T=[];let lv=0;if(o.km&&o.lk&&DB.odo){const left=o.lk+o.km-DB.odo;P.push(1-left/o.km);T.push(left<0?f(-left)+' km overdue':f(left)+' km left');lv=Math.max(lv,left<0?2:left<Math.min(1000,o.km*.15)?1:0)}
+ if(o.mo&&o.ld){const e=addMo(dOf(o.ld),o.mo),n=daysTo(e);P.push(1-n/(o.mo*30.4));T.push((n<0?'was due ':'due ')+inDays(n));lv=Math.max(lv,n<0?2:n<=21?1:0)}
+ return P.length?{lv,p:Math.min(1,Math.max(.02,Math.max(...P))),t:T.join(', ')}:{lv:-1,p:0,t:'Last service not entered yet'}}
+const docDue=o=>{const d=dOf(o.d);if(!d)return{lv:-1,t:'No date yet'};const n=daysTo(d);return{lv:n<0?2:n<=30?1:0,t:(n<0?'Expired ':'Expires ')+inDays(n)}};
+const CL2=['','soon','over'];
+function svcHeads(){let hot=0;DB.svc.forEach((o,i)=>{const d=due(o),e=$('sv'+i);if(!e)return;e.className='it '+(CL2[d.lv]||'');e.querySelector('.st').textContent=(d.lv===2?'Due now: ':d.lv===1?'Due soon: ':'')+d.t;e.querySelector('u').style.width=d.p*100+'%';if(d.lv>0)hot++});
+ DB.docs.forEach((o,i)=>{const d=docDue(o),e=$('dc'+i);if(!e)return;e.className='it '+(CL2[d.lv]||'');e.querySelector('.st').textContent=d.t;if(d.lv>0)hot++});
+ document.querySelector('nav [data-g=service]').innerHTML='Service'+(hot?'<u></u>':'')}
+function drawSvc(open){$('svc').innerHTML=DB.svc.map((o,i)=>`<div id="sv${i}" class="it"><div class="top2"><b>${esc(o.n)}</b><span class="st"></span><button data-done="${i}">Done today</button></div><i><u></u></i><details${open===i?' open':''}><summary>Change</summary><div class="f"><label>Name<input data-i="${i}" data-k="n" maxlength="60" value="${esc(o.n)}"></label><label>Every, km<input data-i="${i}" data-k="km" type="number" inputmode="numeric" min="0" value="${o.km||''}"></label><label>Every, months<input data-i="${i}" data-k="mo" type="number" inputmode="numeric" min="0" value="${o.mo||''}"></label><label>Last done at, km<input data-i="${i}" data-k="lk" type="number" inputmode="numeric" min="0" value="${o.lk?Math.round(o.lk):''}"></label><label>Last done on<input data-i="${i}" data-k="ld" type="date" value="${o.ld}"></label><button data-rm="${i}">Delete item</button></div></details></div>`).join('');
+ $('docs').innerHTML=DB.docs.map((o,i)=>`<div id="dc${i}" class="it"><div class="top2"><b>${esc(o.n)}</b><span class="st"></span><label class="row">Expiry date<input data-d="${i}" type="date" value="${o.d}" style="width:auto"></label></div></div>`).join('');svcHeads()}
+$('svc').onchange=e=>{const t=e.target,o=DB.svc[t.dataset.i],k=t.dataset.k;if(!o)return;o[k]=k==='n'?str(t.value)||'Item':k==='ld'?dOk(t.value):num(t.value,0,999999);if(k==='n')t.closest('.it').querySelector('b').textContent=o.n;save();svcHeads()};
+$('svc').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.done){const o=DB.svc[b.dataset.done];if(o.km&&!DB.odo){note('Enter the odometer first, at the top of Service.',1);$('odo').focus();return}twice(b,()=>{o.lk=DB.odo;o.ld=today();save();drawSvc();note(o.n+' marked as done',0)})}else twice(b,()=>{DB.svc.splice(+b.dataset.rm,1);save();drawSvc()})};
+$('svcAdd').onclick=()=>{DB.svc.push({n:'New item',km:10000,mo:6,lk:0,ld:''});save();drawSvc(DB.svc.length-1)};
+$('docs').onchange=e=>{const o=DB.docs[e.target.dataset.d];if(o){o.d=dOk(e.target.value);save();svcHeads()}};
+$('odo').onchange=()=>{DB.odo=num($('odo').value,0,999999);save();svcHeads()};
+function dueNotes(){for(const o of DB.svc){const d=due(o);if(d.lv>0)note(o.n+': '+d.t,1,true)}for(const o of DB.docs){const d=docDue(o);if(d.lv>0)note(o.n+': '+d.t.toLowerCase(),d.lv,true)}}
+/* fuel log */
+function realUse(){const R=[];let last=null,sum=0;DB.fills.forEach((x,i)=>{sum+=x.l;if(x.f){R[i]=last!=null&&x.o>last?sum/(x.o-last)*100:null;last=x.o;sum=0}});return R}
+function drawFills(){const F=DB.fills,R=realUse();$('fRows').innerHTML=F.map((x,i)=>[x,i]).reverse().slice(0,60).map(([x,i])=>`<tr><td>${dTxt(x.d)}</td><td class="n" data-l="At">${f(x.o)} km</td><td class="n" data-l="Litres">${f(x.l,2)}</td><td class="n" data-l="Paid">SAR ${f(x.p,2)}</td><td class="n" data-l="Real use">${R[i]?f(R[i],1)+' L/100':x.f?'–':'part fill'}</td><td><button class="del" data-i="${i}">Delete</button></td></tr>`).join('')||'<tr><td colspan="6" class="mut">No fill-ups yet. Two full tanks give your true fuel use.</td></tr>';
+ const M={};F.forEach(x=>{const k=x.d.slice(0,7);M[k]=(M[k]||0)+x.p});const K=Object.keys(M).sort().reverse().slice(0,12),mx=Math.max(1,...K.map(k=>M[k]));$('months').innerHTML=K.map(k=>`<div><span>${dOf(k+'-01').toLocaleDateString('en-GB',{month:'short',year:'numeric'})}</span><i style="width:${M[k]/mx*100}%"></i><span>SAR ${f(M[k],2)}</span></div>`).join('')||'<p class="mut">Shown after your first fill-up.</p>'}
+$('fD').value=today();
+$('fillF').onsubmit=e=>{e.preventDefault();const o=num($('fO').value,0,999999),l=num($('fL').value,0,200),full=$('fF').value==='1',x={d:dOk($('fD').value)||today(),o,l,p:$('fP').value===''?l*(+SET.sPrice||0):num($('fP').value,0,5000),f:full?1:0},prev=DB.fills.filter(y=>y.f&&y.o<o).pop();
+ DB.fills.push(x);DB.fills.sort((a,b)=>a.o-b.o);if(o>DB.odo){DB.odo=o;$('odo').value=o}const i=DB.fills.indexOf(x),u=realUse()[i];let h='Fill-up saved.'+(u?' Real use since the last full tank: '+f(u,1)+' L/100 km.':''),nc=null;
+ // Compare the dashboard's estimate with the pump only when it was connected for nearly the whole distance.
+ if(full&&prev&&u&&DB.fills.at(-1)===x){const km=o-prev.o,lit=u*km/100;if(km>100&&DB.acc.km>km*.85&&DB.acc.km<km*1.15&&DB.acc.L>1){const est=DB.acc.L/DB.acc.km*km;nc=Math.round((((1+(+SET.sFuelC||0)/100)*lit/est)-1)*200)/2;h+=` The dashboard estimated ${f(est,1)} L and the pump says ${f(lit,1)} L.`}}
+ if(full)DB.acc={km:0,L:0};save();$('fMsg').textContent=h;if(nc!=null&&Math.abs(nc-(+SET.sFuelC||0))>=1&&Math.abs(nc)<=40){const b=document.createElement('button');b.type='button';b.textContent='Correct the estimate';b.onclick=()=>{$('sFuelC').value=nc;$('sFuelC').dispatchEvent(new Event('change'));$('fMsg').textContent='Fuel estimate corrected by '+nc+'%.'};$('fMsg').append(b)}
+ $('fL').value=$('fP').value=$('fO').value='';drawFills();svcHeads()};
+$('fRows').onclick=e=>{const b=e.target.closest('button');if(b)twice(b,()=>{DB.fills.splice(+b.dataset.i,1);save();drawFills()})};
+/* scans, backup, offline */
+function keepScan(r){if(r.demo||!r.ok)return;const c=[...new Set([...r.stored,...r.pend,...r.perm])],l=DB.scans[0];if(!l||l.c.join()!==c.join()||Date.now()-l.t>DAY){DB.scans.unshift({t:Date.now(),c});DB.scans.length=Math.min(40,DB.scans.length);save()}drawScans()}
+const drawScans=()=>$('scans').innerHTML=DB.scans.map(x=>`<li><span>${new Date(x.t).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}</span><b class="${x.c.length?'warn':'good'}">${x.c.join(', ')||'No codes'}</b></li>`).join('')||'<li class="mut">None yet. Demo scans are not kept.</li>';
+const drawAll=()=>{$('odo').value=DB.odo?Math.round(DB.odo):'';drawTrips();drawSvc();drawFills();drawScans()};
+const pack=()=>JSON.stringify({app:'cx5-dashboard',data:DB,set:SET});
+function restore(t){try{const j=JSON.parse(t);if(j.app!=='cx5-dashboard')throw 0;DB=clean(j.data);for(const k in SET)if(j.set&&k in j.set&&(j.set[k]===''||isFinite(j.set[k]))){SET[k]=j.set[k]===''?'':+j.set[k];$(k).value=SET[k]}try{localStorage.cx5set=JSON.stringify(SET)}catch{}save();drawAll();dials();paint();$('bMsg').textContent='Restored '+DB.trips.length+' trips and '+DB.fills.length+' fill-ups.'}catch{$('bMsg').textContent='That is not a dashboard backup. Nothing was changed.'}}
+$('bCopy').onclick=async()=>{try{await navigator.clipboard.writeText(pack());$('bMsg').textContent='Backup copied. Send it to your other phone and paste it there.'}catch{$('bMsg').textContent='Copying is blocked here. Use Save backup file.'}};
+$('bSave').onclick=()=>dl('CX5_backup_'+today()+'.json',pack(),'application/json');
+// Restoring replaces what is on this phone, so it asks for a second tap when there is something to lose.
+let pend=null;const ask=(t)=>{if(!t)return;if(DB.trips.length+DB.fills.length&&pend!==t){pend=t;$('bMsg').textContent='This replaces the '+DB.trips.length+' trips and '+DB.fills.length+' fill-ups on this phone. ';const b=document.createElement('button');b.textContent='Replace them';b.onclick=()=>{pend=null;restore(t)};$('bMsg').append(b)}else{pend=null;restore(t)}};
+$('bFile').onchange=async e=>{const x=e.target.files[0];if(x)ask(await x.text());e.target.value=''};
+$('bF').onsubmit=e=>{e.preventDefault();ask($('bText').value.trim());$('bText').value=''};
+addEventListener('pagehide',()=>keepTrip());document.addEventListener('visibilitychange',()=>{if(document.hidden)keepTrip()});
 
 /* ---------- warnings and notifications ---------- */
 const IC={engine:'M4 9h3l2-2h6l2 2h1v2h2v-1h1v6h-1v-1h-2l-2 3H8l-2-2H4zM11 5h3M12.5 5v2',temp:'M10 4.5a1.5 1.5 0 0 1 3 0V13a4 4 0 1 1-3 0zM16 6h3M16 9.5h3M16 13h3',bat:'M3 8h18v11H3zM6 8V6h3v2M15 8V6h3v2M6 13h4M14 13h4M16 11v4',fuel:'M5 20V5h9v15zM7 8h5v4H7zM14 11h2v6a1.5 1.5 0 0 0 3 0V9l-3-3M3 20h13',speed:'M4 18a9 9 0 1 1 16 0M12 16l4-6',link:'M7 8l10 8-5 4V4l5 4L7 16'};
@@ -352,7 +446,7 @@ requestAnimationFrame(frame);
 function parts(){const c=get('05'),v=volt(),fu=get('2F'),l=get('04'),s=get('0D'),r=scanRes,on=id=>W.find(w=>w.id===id).on,G='var(--ok)',Y='#e0a800',R='#d3263a',B='#3f8fd0',N='var(--line)';
  const tc=c==null?N:on('temp')>1?R:on('temp')?Y:c<75?B:G,bc=v==null?N:on('bat')>1?R:on('bat')?Y:G,fc=fu==null?N:on('fuel')?Y:G,n=r&&link?r.stored.length+r.pend.length:null;
  const L=[['Engine temperature',c==null?'No reading':on('temp')>1?'Too hot, stop safely':on('temp')?'Running hot':c<50?'Cold, drive gently':c<75?'Warming up':'Normal',c==null?'':f(c)+' °C',tc],
- ['Battery',v==null?'No reading':on('bat')?(v>15?'Too high':'Low'):run()?'Healthy':'Engine off',v==null?'':f(v,1)+' V',bc],['Fuel',fu==null?'No reading':on('fuel')?'Refuel soon':fu<30?'Getting low':'Enough',fu==null?'':f(fu)+'% left',fc],
+ ['Battery',v==null?'No reading':on('bat')?(v>15?'Too high':'Low'):run()?'Healthy':v>=12.5?'Good at rest':v>=12.2?'Fair at rest':'Weak at rest',v==null?'':f(v,1)+' V',bc],['Fuel',fu==null?'No reading':on('fuel')?'Refuel soon':fu<30?'Getting low':'Enough',fu==null?'':f(fu)+'% left',fc],
  ['Driving',l==null||!run()?'Engine off':s<2?'Standing still':l<45?'Gentle':l<78?'Normal':'Working hard',l==null?'':f(l)+'% engine load',l==null?N:l<78?G:Y],
  ['Fault codes',n==null?'Not scanned':n?n+' found':'None',n?(r.stored[0]||r.pend[0]):'',n==null?N:n?Y:G]];
  const h=L.map(x=>`<li style="--c:${x[3]}">${x[0]}<b>${x[1]}</b><span class="mut">${x[2]}</span></li>`).join('');if($('parts').dataset.h!==h){$('parts').dataset.h=h;$('parts').innerHTML=h}
@@ -373,7 +467,7 @@ const MAXR=8000,MAXS=220;
 const dials=()=>{dial('gR',MAXR,1000,1000,'rpm, dial ×1000',false,+SET.sRed||9999);dial('gS',MAXS,20,1,'km/h',true,+SET.sSpeed||999)};dials();
 const BR=[['Coolant','°C',0,()=>get('05'),v=>(v-40)/80],['Fuel level','%',0,()=>get('2F'),v=>v/100],['Fuel','',1,()=>{const s=get('0D'),l=lph();return l==null||s==null?null:s>5?l/s*100:l},v=>v/20],['Throttle','%',0,()=>get('11'),v=>v/100],['Battery','V',1,volt,v=>(v-10)/6]];
 $('bars').innerHTML=BR.map((b,i)=>`<div><span>${b[0]}<b id="b${i}">–</b></span><i><u id="u${i}"></u></i></div>`).join('');
-const TI=['Distance','Time','Average speed','Fuel used','Average use','Fuel cost'];$('trip').innerHTML=TI.map((t,i)=>`<div>${t}<b id="t${i}">–</b></div>`).join('');
+const TI=['Distance','Time','Average speed','Fuel used','Average use','Fuel cost','Range left','Economy','Standing with engine on','Hard braking','Hard acceleration','Driving style'];$('trip').innerHTML=TI.map((t,i)=>`<div>${t}<b id="t${i}">–</b></div>`).join('');
 const TR=[['Road speed','km/h','s',0,40],['Engine speed','rpm','r',0,2000],['Coolant temperature','°C','c',0,60],['Fuel flow','L/h','l',1,4]];
 $('tr').innerHTML=TR.map((t,i)=>`<div><h3><span>${t[0]}, ${t[1]}</span><span id="h${i}"></span></h3><svg id="c${i}" role="img" aria-label="${t[0]} over the last five minutes"></svg></div>`).join('');
 let hov=null;
@@ -389,14 +483,14 @@ function gauges(){const r=get('0C'),s=get('0D');for(const[id,v,m]of[['gR',r,MAXR
  BR.forEach((b,i)=>{const v=b[3]();$('b'+i).innerHTML=f(v,b[2])+(v==null?'':' <small>'+(i===2?(get('0D')>5?'L/100 km':'L/h'):b[1])+'</small>');$('u'+i).style.width=v==null?0:100*Math.min(1,Math.max(0,b[4](v)))+'%'})}
 function paint(){gauges();
  parts();
- const T=trip,m=Math.floor(T.sec/60);[f(T.km,1)+' km',m>=60?Math.floor(m/60)+' h '+m%60+' min':m+' min '+Math.floor(T.sec%60)+' s',T.sec>5?f(T.km/T.sec*3600)+' km/h':'–',T.hasF?f(T.L,2)+' L':'–',T.hasF&&T.km>.3?f(T.L/T.km*100,1)+' L/100':'–',!SET.sPrice?'Set price':T.hasF?'SAR '+f(T.L*SET.sPrice,2):'–'].forEach((x,i)=>$('t'+i).textContent=x);
+ const T=trip,m=Math.floor(T.sec/60);[f(T.km,1)+' km',m>=60?Math.floor(m/60)+' h '+m%60+' min':m+' min '+Math.floor(T.sec%60)+' s',T.sec>5?f(T.km/T.sec*3600)+' km/h':'–',T.hasF?f(T.L,2)+' L':'–',T.hasF&&T.km>.3?f(T.L/T.km*100,1)+' L/100':'–',!SET.sPrice?'Set price':T.hasF?'SAR '+f(T.L*SET.sPrice,2):'–',rangeKm()==null?'–':'about '+f(rangeKm())+' km',T.hasF&&T.km>.3&&T.L>0?f(T.km/T.L,1)+' km/L':'–',Math.floor(T.idle/60)+' min '+Math.floor(T.idle%60)+' s',T.brk,T.acc,style(T)].forEach((x,i)=>$('t'+i).textContent=x);
  $('fuelSrc').textContent=!link?'':sup.has('5E')?'Fuel use comes from the engine’s own fuel rate.':sup.has('10')?'Fuel use is estimated from air flow. Compare one full tank with the pump to see how close it is.':'This car does not report air flow or fuel rate, so fuel use cannot be worked out.';
  const ks=ORD.filter(p=>V[p]);$('cnt').textContent=ks.length?ks.length+' reporting':'';
  $('sens').innerHTML=ks.map(p=>{const q=P[p],x=get(p),w=x!=null&&q[4]?q[4](x):null,sf=/Cold|Warming|Not warm/.test(w);return`<tr><td>${q[0]}</td><td class="n v">${f(x,q[2])} ${q[1]}</td><td class="n wide">${f(V[p].lo,q[2])}</td><td class="n wide">${f(V[p].hi,q[2])}</td><td class="${w?sf?'mut':'warn':'good'}">${x==null?'':w==null?'':w||'Normal'}</td></tr>`}).join('')||'<tr><td colspan="5" class="mut">No readings. Connect an adapter or start the demo drive.</td></tr>';
  const lg=$('log'),end=lg.scrollHeight-lg.scrollTop-lg.clientHeight<30;if(!lg.matches(':hover')){lg.textContent=lines.slice(-60).join('\n');if(end)lg.scrollTop=1e9}
  charts()}
 setInterval(gauges,150);
-setInterval(()=>{warn();const n=Date.now(),dt=(n-trip.last)/1000;trip.last=n;const s=get('0D'),l=lph(),r=get('0C');if(link&&dt<5){if(r>300||s>0)trip.sec+=dt;if(s!=null)trip.km+=s*dt/3600;if(l!=null){trip.L+=l*dt/3600;trip.hasF=true}}
+setInterval(()=>{warn();if(Date.now()-kept>10000){kept=Date.now();keepTrip()}const n=Date.now(),dt=(n-trip.last)/1000;trip.last=n;const s=get('0D'),l=lph(),r=get('0C');if(link&&dt<5){if(r>300||s>0)trip.sec+=dt;if(s!=null){trip.km+=s*dt/3600;trip.max=Math.max(trip.max,s);if(s<1&&r>300)trip.idle+=dt;const a=trip.ps==null||!link?0:(s-trip.ps)/dt;if(a<-12&&!trip.bf)trip.brk++;if(a>10&&!trip.af)trip.acc++;trip.bf=a<-12;trip.af=a>10;trip.ps=s;if(!demo){DB.odo+=DB.odo?s*dt/3600:0;DB.acc.km+=s*dt/3600;if(l!=null)DB.acc.L+=l*dt/3600}}else trip.ps=null;if(l!=null){trip.L+=l*dt/3600;trip.hasF=true}}
  if(link){hist.push({t:n,s,r,c:get('05'),l});if(hist.length>400)hist.shift();if(rec){log.push([new Date(n).toISOString(),...rec.map(p=>f(get(p),P[p][2]).replace('–',''))]);if(log.length>36000)stopRec()}}
  paint()},1000);
 
@@ -405,13 +499,15 @@ function recUi(){$('rec').textContent=rec?'Stop recording':'Start recording';$('
 const stopRec=()=>{rec=null;recUi()};
 $('rec').onclick=()=>{if(rec)return stopRec();if(!link)return tell('Connect first, then record.');log=[];rec=ORD.filter(p=>sup.has(p)||V[p]);log.cols=rec;log.demo=demo;recUi()};
 $('csv').onclick=()=>{const t=[['time_utc',...log.cols.map(p=>P[p][0]+' ('+P[p][1]+')')],...log].map(r=>r.join(',')).join('\r\n'),a=document.createElement('a'),d=new Date,z=n=>String(n).padStart(2,'0');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.download=`CX5_${log.demo?'demo_':''}${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
-$('tripR').onclick=()=>{newTrip();paint()};
+$('tripR').onclick=()=>{keepTrip();newTrip();paint()};
 let lock=null;const awake=async()=>{try{lock=await navigator.wakeLock.request('screen')}catch{}};
-$('drive').onclick=async()=>{const on=document.body.classList.toggle('drive');$('drive').textContent=on?'Full dashboard':'Drive view';try{on?await document.documentElement.requestFullscreen():document.fullscreenElement&&await document.exitFullscreen()}catch{}if(on)awake();else{lock?.release?.();lock=null}paint()};
+$('drive').onclick=async()=>{const on=document.body.classList.toggle('drive');$('drive').textContent=on?'Full dashboard':'Drive view';$('mir').hidden=!on;if(!on)document.body.classList.remove('mir');try{on?await document.documentElement.requestFullscreen():document.fullscreenElement&&await document.exitFullscreen()}catch{}if(on)awake();else{lock?.release?.();lock=null}paint()};
+$('mir').onclick=()=>document.body.classList.toggle('mir');
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('drive'))$('drive').click()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&document.body.classList.contains('drive'))awake()});
 $('cmdF').onsubmit=async e=>{e.preventDefault();const c=$('cmd').value.replace(/\s/g,'').toUpperCase();if(!/^(AT(I|RV|DP|DPN|@1)|01[0-9A-F]{2}|02[0-9A-F]{4}|03|07|0A|09[0-9A-F]{2})$/.test(c)){lines.push(c+'  →  blocked: read-only commands only')}else if(!link)lines.push('Not connected');else{try{await link.cmd(c,6000)}catch{}$('cmd').value=''}paint();$('log').scrollTop=1e9};
-window.__t={parse,codesOf,dtc,P,start,Elm,get:()=>({V,sup:[...sup],trip,scanRes,demo,link:!!link}),lph};
-tab('drive');$('cDemo').click();
+window.__t={db:()=>DB,due,clean,parse,codesOf,dtc,P,start,Elm,get:()=>({V,sup:[...sup],trip,scanRes,demo,link:!!link}),lph};
+drawAll();tab('drive');$('cDemo').click();
+if(!EMB&&isSecureContext&&location.protocol==='https:'&&navigator.serviceWorker)navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>$('off').textContent='Saved on this phone, so it also opens without internet.').catch(()=>{});
 }
 </script></body></html>
