@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="CX-5"><meta name="theme-color" content="#8e0f1d">
 <title>CX-5 live dashboard</title>
 <meta name="claude:search" content="Live car dashboard for a Mazda CX-5. Shows speed, rpm, coolant, fuel, trip, sensor and fault code readings from a Bluetooth OBD-II adapter, with a simulated demo drive. Red instrument cluster with round gauges, and bottom tabs on phones.">
@@ -136,7 +137,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 const f=(v,d=0)=>v==null||!isFinite(v)?'–':v.toFixed(d);
 
 /* ---------- settings ---------- */
-const SET={sSpeed:120,sCool:110,sVolt:11.8,sRed:6500,sFuel:12,sPrice:'',sCorr:0,sBaud:38400,sSound:1};
+const SET={sSpeed:120,sCool:110,sVolt:11.8,sRed:6500,sFuel:12,sPrice:2.33,sCorr:0,sBaud:38400,sSound:1};
 try{Object.assign(SET,JSON.parse(localStorage.cx5set||'{}'))}catch{}
 for(const k in SET){$(k).value=SET[k];$(k).addEventListener('change',()=>{const v=$(k).value;SET[k]=v===''?'':+v;try{localStorage.cx5set=JSON.stringify(SET)}catch{}dials();paint()})}
 
